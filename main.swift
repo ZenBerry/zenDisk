@@ -8,7 +8,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         ProcessInfo.processInfo.disableAutomaticTermination("Status bar app")
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         updateFreeSpace()
-        timer = Timer.scheduledTimer(withTimeInterval: 60.0, repeats: true) { _ in
+        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
             self.updateFreeSpace()
         }
     }
@@ -19,8 +19,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             let values = try url.resourceValues(forKeys: [.volumeAvailableCapacityKey, .volumeTotalCapacityKey])
             if let freeBytes = values.volumeAvailableCapacity, let totalBytes = values.volumeTotalCapacity {
                 let freeGB = Double(freeBytes) / (1024 * 1024 * 1024)
-                // let totalGB = Double(totalBytes) / (1024 * 1024 * 1024)
-                // let title = String(freeGB)
                 let ttt = String(format: "%.2f", freeGB)
                 
                 item.button?.title = ttt
